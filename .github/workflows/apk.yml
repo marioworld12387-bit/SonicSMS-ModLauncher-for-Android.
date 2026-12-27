@@ -26,12 +26,9 @@ jobs:
         run: |
           unzip SonicSMS_ModLauncher_GitHubReady.zip -d project
 
-      - name: Build APK
-        run: |
-cd project/SonicSMS_ModLauncher
-          gradle assembleDebug
-
-      - uses: actions/upload-artifact@v4
-        with:
+       - name: Build APK
+  run: |
+    cd project/SonicSMS_ModLauncher
+    gradle assembleDebug
           name: SonicSMS-Launcher
           path: project/app/build/outputs/apk/debug/app-debug.apk
